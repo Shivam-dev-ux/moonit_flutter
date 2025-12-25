@@ -10,6 +10,7 @@ abstract class Routes {
   static const ALL_SHOP_PAGE = _Paths.ALL_SHOP_PAGE;
   static const SINGLE_SHOP_PAGE = _Paths.SINGLE_SHOP_PAGE;
   static const PRODUCT_DETAIL_PAGE = _Paths.PRODUCT_DETAIL_PAGE;
+  static const CART_PAGE = _Paths.CART_PAGE;
 }
 
 abstract class _Paths {
@@ -21,4 +22,5 @@ abstract class _Paths {
   static const ALL_SHOP_PAGE = '/all-shop-page';
   static const SINGLE_SHOP_PAGE = '/single-shop-page';
   static const PRODUCT_DETAIL_PAGE = '/product-detail-page';
+  static const CART_PAGE = '/cart-page';
 }

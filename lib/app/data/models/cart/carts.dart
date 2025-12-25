@@ -11,8 +11,8 @@ class Carts {
 
   Carts.fromJson(Map<String, dynamic> json)
       : cartId = json["cart_id"] ?? "",
-        cartSubTotal = json["cart_sub_total"] ?? 0.0,
-        cartTotal = json["cart_total"] ?? 0.0,
+        cartSubTotal = double.tryParse(json["cart_subtotal"]) ?? 0.0,
+        cartTotal = double.tryParse(json["cart_total"]) ?? 0.0,
         isActive = json["is_active"] ?? false,
         items = (json["items"] != null) ? CartItems.listFromJson(json["items"]) : [],
         shop = Shop.fromJson(json["shop"]);

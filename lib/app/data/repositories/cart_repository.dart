@@ -10,4 +10,19 @@ class CartRepository {
     final response = await cartApi.getCartDetail();
     return response;
   }
+
+  Future<Response?> getCartItems() async {
+    final response = await cartApi.getCartItems();
+    return response;
+  }
+
+  Future<Response?> removeItemFromCart(String cartId) async {
+    final response = await cartApi.removeItemFromCart(cartId);
+    return response;
+  }
+
+  Future<Response?> updateCartItemQuantity(String cartItemId, int quantity) async {
+    final response = await cartApi.updateCartItemQuantity(cartItemId, quantity);
+    return response;
+  }
 }

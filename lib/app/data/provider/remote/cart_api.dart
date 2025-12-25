@@ -10,4 +10,24 @@ class CartApi {
     final result = await _client.dio.get("${Constant.CATALOG_API}/cart");
     return result;
   }
+
+  Future<Response?> getCartItems() async {
+    final result = await _client.dio.get("${Constant.REST_BASE_URL}/cart");
+    return result;
+  }
+  
+  Future<Response?> removeItemFromCart(String cartId) async {
+    final result = await _client.dio.delete("${Constant.REST_BASE_URL}/cart/$cartId");
+    return result;
+  }
+
+  Future<Response?> updateCartItemQuantity(String cartItemId, int quantity) async {
+    final result = await _client.dio.put(
+      "${Constant.REST_BASE_URL}/cart/item/$cartItemId",
+      data: {
+        "quantity": quantity
+      }
+    );
+    return result;
+  }
 }

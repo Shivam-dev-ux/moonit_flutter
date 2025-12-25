@@ -38,7 +38,12 @@ class HomeController extends GetxController {
     getCategories();
   }
 
-  void onBottomTabChanges(int index) => selectedIndex.value = index;
+  void onBottomTabChanges(int index) {
+    selectedIndex.value = index;
+    if(index == 2) {
+      Get.toNamed(Routes.CART_PAGE);
+    }
+  }
 
   void onDropDownValueChange(String value) {
     dropDownValue.value = value;

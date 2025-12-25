@@ -4,14 +4,14 @@ class CartItems {
   String cartItemId;
   double itemTotal;
   double itemTotalWithGst;
-  List<ProductModel> product;
+  ProductModel? product;
   int quantity;
 
   CartItems.fromJson(Map<String, dynamic> json)
-    : cartItemId = json["cartItemId"] ?? "",
-      itemTotal = json["itemTotal"] ?? 0.0,
-      itemTotalWithGst = json["itemTotalWithGst"] ?? 0.0,
-      product = (json["product"] != null) ? ProductModel.listFromJson(json["product"]) : [],
+    : cartItemId = json["cart_item_id"] ?? "",
+      itemTotal = double.tryParse(json["item_total"]) ?? 0.0,
+      itemTotalWithGst = double.tryParse(json["item_total_with_gst"]) ?? 0.0,
+      product = (json["product"] != null) ? ProductModel.fromJson(json["product"]) :  null,
       quantity = json["quantity"] ?? "";
 
   static List<CartItems> listFromJson(List<dynamic> json) {

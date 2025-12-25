@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../modules/all_shop_page/bindings/all_shop_page_binding.dart';
 import '../modules/all_shop_page/views/all_shop_page_view.dart';
+import '../modules/cart_page/bindings/cart_page_binding.dart';
+import '../modules/cart_page/views/cart_page_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/login/bindings/login_binding.dart';
@@ -57,6 +59,11 @@ class AppPages {
       name: _Paths.PRODUCT_DETAIL_PAGE,
       page: () => const ProductDetailPageView(),
       binding: ProductDetailPageBinding(),
+    ),
+    GetPage(
+      name: _Paths.CART_PAGE,
+      page: () => const CartPageView(),
+      binding: CartPageBinding(),
     ),
   ];
 }
